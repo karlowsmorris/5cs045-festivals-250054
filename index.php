@@ -42,7 +42,7 @@ $array = $stmt->fetchall();
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Document</title>
+	<title>Festivals</title>
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -71,15 +71,15 @@ $array = $stmt->fetchall();
 
 
 <div class="container">
-<?php foreach ($array as $row): ?>
+	<?php foreach ($array as $row): ?>
 
-	<div class="card">
-		<p>Festival Name: <?= htmlspecialchars($row["festival_name"]) ?></p>
-		<p>Number Of Days: <?= htmlspecialchars($row["days"]) ?></p>
-		<p>City: <?= htmlspecialchars($row["city_id"]) ?></p>
-	</div>
-<?php endforeach;?>
-<</div>
+		<div class="card">
+			<p>Festival Name: <?= htmlspecialchars($row["festival_name"]) ?></p>
+			<p>Number Of Days: <?= htmlspecialchars($row["days"]) ?></p>
+			<p>City: <?= htmlspecialchars($row["city_id"]) ?></p>
+		</div>
+	<?php endforeach;?>
+</div>
 
 </body>
 </html>
