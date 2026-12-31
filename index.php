@@ -19,23 +19,17 @@ header("Location: index.php");
 exit;
 }
 
-
-
 $stmt = $pdo->query("
-    SELECT 
-       	exam_festival.festival_name
-       	exam_festival.days,
-       	exam_cities.city_name
-    FROM exam_festivals INNER JOIN city_name
+    SELECT  
+    exam_festivals.festival_name,
+    exam_festivals.days,
+    exam_cities.city_id
+    FROM exam_festivals 
+    INNER JOIN exam_cities
     ON exam_festivals.city_id = exam_cities.city_id
 ");
 $array = $stmt->fetchall();
-
 ?>
-
-
-
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -43,44 +37,21 @@ $array = $stmt->fetchall();
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Document</title>
+	<link rel="stylesheet" href="style.css">
 </head>
 <body>
 	<h1>Festivals</h1>
-
-	<form action="" method="POST">
-
-		<label for="">Festival Name:</label>
-		<input type="text" name="festival_name">
-
-		<label for="">Number of Days:</label>
-		<input type="number" name="days">
-
-		<select name="city_id" id="">
-			<option value="1">Kathmandu</option>
-			<option value="2">Pokhara</option>
-			<option value="3">Chitwan</option>
-			<option value="4">Dharan</option>
-			<option value="5">Butwal</option>
-		</select>
-
-		<button>Submit</button>
-
-
-	</form>
-
-
+<a href="add.php">Add a Festival</a>
+<div class="container">
 <?php foreach ($array as $row): ?>
 
-<div>
-	<div>
+	<div class="card">
 		<p>Festival Name: <?= htmlspecialchars($row["festival_name"]) ?></p>
-		<p>Festival Name: <?= htmlspecialchars($row["festival_name"]) ?></p>
-		<p>Festival Name: <?= htmlspecialchars($row["festival_name"]) ?></p>
+		<p>Number Of Days: <?= htmlspecialchars($row["days"]) ?></p>
+		<p>City: <?= htmlspecialchars($row["city_id"]) ?></p>
 	</div>
-</div>
-
 <?php endforeach;?>
-
+</div>
 
 </body>
 </html>
